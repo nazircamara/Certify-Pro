@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Content Security Policy: allow Google Fonts, remove 'unsafe-eval' for security -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com file:; img-src 'self' data: file:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' ws: http: https:">
+    <title>CertifyPro - Professional Offline Generator</title>
+            <!-- Google Fonts (online fallback). For offline use, add local fonts in `fonts/` and declare them in `fonts/fonts.css`. -->
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Almarai:wght@400;700&family=Tajawal:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Montserrat:wght@400;700&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+            <!-- For offline builds: local font CSS will be used from `fonts/fonts.css`. -->
+            <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="preview-sidebar">
+            <div class="preview-header">
+                <h3 data-i18n="studentList">Student List</h3>
+                <span id="preview-count" class="badge">0</span>
+            </div>
+            <div id="previewList" class="preview-list">
+                <p class="empty-msg" data-i18n="uploadPrompt">Upload Excel to see list</p>
+            </div>
+        </aside>
+
+        <main class="preview-workspace">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <span id="current-name" data-i18n="noTemplate">No Template Loaded</span>
+                </div>
+                
+                <div class="toolbar-center nav-btns">
+                    <button id="prevBtn" class="btn-sub" data-i18n="prev">Prev</button>
+                    <button id="nextBtn" class="btn-sub" data-i18n="next">Next</button>
+                </div>
+
+                <div class="toolbar-right">
+                    <div class="lang-switch">
+                        <button onclick="setLanguage('en')" id="enBtn" class="btn-sub active">EN</button>
+                        <button onclick="setLanguage('ar')" id="arBtn" class="btn-sub">عربي</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="canvas-viewport">
+                <canvas id="certificateCanvas"></canvas>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <h1 class="accent">CertifyPro</h1>
+            
+            <div class="action-buttons">
+                <button class="btn-main" onclick="document.getElementById('imageUpload').click()" data-i18n="uploadTemplate">
+                    1. Upload Template
+                </button>
+                <input type="file" id="imageUpload" hidden accept="image/*">
+
+                <button class="btn-main" onclick="document.getElementById('excelUpload').click()" data-i18n="uploadData">
+                    2. Upload Data
+                </button>
+                <input type="file" id="excelUpload" hidden accept=".xlsx,.xls">
+            </div>
+
+            <div class="editor-panel">
+                <div class="control-group" style="margin-bottom: 20px; border-bottom: 1px solid #475569; padding-bottom: 15px;">
+                    <label data-i18n="certificateMode">CERTIFICATE MODE</label>
+                    <select id="certMode" style="width: 100%; background: var(--sidebar-bg); color: white; border: 1px solid #475569; padding: 8px; border-radius: 4px;">
+                        <option value="single" data-i18n="singleName">Single Name</option>
+                        <option value="double" data-i18n="doubleName">Double Name (EN + AR)</option>
+                    </select>
+                </div>
+
+                <h4 data-i18n="textSettings">Style Settings</h4>
+                
+                <div class="control-group">
+                    <label data-i18n="fontSelection">Global Font Color</label>
+                    <input type="color" id="fontColor" value="#000000" style="width: 100%; height: 34px; padding: 2px; cursor: pointer;">
+                </div>
+
+                <hr>
+
+                <div class="control-section" id="sectionEN">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h5 data-i18n="englishStyle" style="color: var(--primary); margin: 0;">English Style</h5>
+                        <button onclick="centerText('en')" class="btn-sub" style="font-size: 0.6rem; padding: 2px 5px;">Center X</button>
+                    </div>
+                    <div class="control-group">
+                        <label>English Font Family</label>
+                        <select id="fontFamily" style="width: 100%; margin-bottom: 10px;"></select>
+                    </div>
+                    <div class="input-row">
+                        <input type="number" id="fontSize" value="60" min="1" max="500" title="Font Size">
+                        <div class="style-btns" style="flex: 2; justify-content: space-around; background: #1e293b; border-radius: 4px; padding: 4px;">
+                            <label style="cursor: pointer;"><input type="checkbox" id="boldLatin"> <b>B</b></label>
+                            <label style="cursor: pointer;"><input type="checkbox" id="italicLatin"> <i>I</i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border-top: 1px dashed #475569;">
+
+                <div class="control-section" id="sectionAR">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h5 data-i18n="arabicStyle" style="color: var(--accent); margin: 0;">Arabic Style</h5>
+                        <button onclick="centerText('ar')" class="btn-sub" style="font-size: 0.6rem; padding: 2px 5px;">Center X</button>
+                    </div>
+                    <div class="control-group">
+                        <label>Arabic Font Family</label>
+                        <select id="fontFamilyAR" style="width: 100%; margin-bottom: 10px;"></select>
+                    </div>
+                    <div class="input-row">
+                        <input type="number" id="fontSizeAR" value="60" min="1" max="500" title="Font Size">
+                        <div class="style-btns" style="flex: 2; justify-content: space-around; background: #1e293b; border-radius: 4px; padding: 4px;">
+                            <label style="cursor: pointer;"><input type="checkbox" id="boldArabic"> <b>B</b></label>
+                            <label style="cursor: pointer;"><input type="checkbox" id="italicArabic"> <i>I</i></label>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="applyAllBtn" class="btn-sub" style="width: 100%; margin-top: 15px;" data-i18n="applyToAll">
+                    Apply Style to All Students
+                </button>
+            </div>
+
+            <button id="downloadBtn" class="btn-main generate" data-i18n="generate">
+                Generate PDF
+            </button>
+
+            <div class="bottom-btns">
+                <button id="saveTemplateBtn" class="btn-sub" data-i18n="saveTemplate">Save Template</button>
+                <button id="resetBtn" class="btn-sub btn-reset" style="background: var(--danger);" data-i18n="reset">
+                    Reset
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Local vendor scripts for offline use. Place the real files in `vendor/` as described in vendor/README.md -->
+    <script src="vendor/xlsx.full.min.js"></script>
+    <script src="vendor/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

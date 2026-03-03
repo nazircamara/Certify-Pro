@@ -1,0 +1,330 @@
+:root {
+    --bg-dark: #0f172a;
+    --sidebar-bg: #1e293b;
+    --panel-bg: #334155;
+    --primary: #3b82f6;
+    --accent: #f59e0b;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+    transition: direction 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* --- RTL SUPPORT --- */
+body.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Improve Arabic font rendering and sizing when RTL is active */
+body.rtl,
+body[dir="rtl"] {
+    /* prefer Arabic-optimized families already loaded in index.html */
+    font-family: 'Almarai', 'Cairo', 'Tajawal', 'Amiri', 'Scheherazade New', 'Segoe UI', system-ui, sans-serif;
+    /* slightly larger base size for better legibility in Arabic */
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* Target any element explicitly marked as Arabic */
+:lang(ar) {
+    font-family: 'Almarai', 'Cairo', 'Tajawal', 'Amiri', 'Scheherazade New', 'Segoe UI', system-ui, sans-serif;
+    font-size: 1.05em;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body.rtl .app-container {
+    flex-direction: row-reverse;
+}
+
+body.rtl .preview-sidebar {
+    border-right: none;
+    border-left: 1px solid #475569;
+}
+
+body.rtl .sidebar {
+    border-left: none;
+    border-right: 1px solid #475569;
+}
+
+/* --- LAYOUT CONTAINER --- */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- LEFT SIDEBAR: STUDENT LIST --- */
+.preview-sidebar {
+    width: 280px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid #475569;
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-header {
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge {
+    background: var(--primary);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+}
+
+.preview-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.preview-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: var(--bg-dark);
+    border-radius: 6px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: 0.2s;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.preview-item:hover { background: #1e293b; }
+.preview-item.active {
+    border-left-color: var(--primary);
+    background: #2563eb33;
+}
+
+/* --- CENTER WORKSPACE --- */
+.preview-workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #020617;
+}
+
+.toolbar {
+    height: 60px;
+    padding: 0 20px;
+    background: var(--sidebar-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #475569;
+}
+
+.canvas-viewport {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    overflow: auto;
+    background-image: 
+        radial-gradient(#1e293b 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+canvas {
+    background: white;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    max-width: 100%;
+    cursor: crosshair;
+}
+
+/* --- RIGHT SIDEBAR: CONTROLS --- */
+.sidebar {
+    width: 320px;
+    background: var(--sidebar-bg);
+    padding: 20px;
+    border-left: 1px solid #475569;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+h1.accent {
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    text-align: center;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.btn-main {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-main:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-main.generate { background: #10b981; margin-top: 20px; }
+
+/* --- EDITOR PANEL --- */
+.editor-panel {
+    background: var(--bg-dark);
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 10px;
+    border: 1px solid #334155;
+}
+
+.editor-panel h4 {
+    margin: 0 0 15px 0;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+}
+
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+}
+
+/* Permanent visibility for language sections */
+.control-section {
+    display: block !important;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+/* Unified styling for all form elements */
+select, input[type="number"], input[type="text"] {
+    background: #1e293b;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 0.85rem;
+}
+
+input[type="text"]::placeholder {
+    color: #64748b;
+}
+
+select { flex: 1; cursor: pointer; min-width: 0; }
+input[type="number"] { width: 70px; flex-shrink: 0; }
+
+.style-btns {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 5px;
+}
+
+.style-btns label {
+    margin: 0;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--text-dim);
+}
+
+.style-btns input { display: none; }
+.style-btns input:checked + b, 
+.style-btns input:checked + i {
+    color: var(--primary);
+}
+
+.btn-sub {
+    padding: 8px 14px;
+    background: var(--panel-bg);
+    border: 1px solid #475569;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    min-height: 40px;
+    transition: 0.2s;
+}
+
+.btn-sub:hover { background: #475569; }
+.btn-sub.active { background: var(--primary); border-color: var(--primary); }
+
+/* Make small buttons more legible in RTL / Arabic contexts */
+body.rtl .btn-sub,
+:lang(ar) .btn-sub {
+    font-family: 'Almarai', 'Tajawal', 'Cairo', 'Amiri', 'Scheherazade New', 'Segoe UI', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 16px;
+}
+
+/* Ensure bottom buttons are easier to tap and read */
+.bottom-btns .btn-sub {
+    flex: 1 1 0;
+    text-align: center;
+}
+
+.bottom-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    flex-shrink: 0;
+}
+
+.btn-reset:hover { background: var(--danger) !important; border-color: var(--danger); }
+
+hr {
+    border: 0;
+    border-top: 1px solid #334155;
+    margin: 15px 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }

@@ -1,0 +1,55 @@
+{
+  "name": "certifypro-app",
+  "version": "1.0.0",
+  "description": "CertifyPro desktop app (Electron)",
+  "author": "Nazir",
+  "main": "main.js",
+  "scripts": {
+    "start": "npm run prepare && electron .",
+    "prepare": "npm run prepare-icon && npm run prepare-vendor",
+    "prepare-icon": "node scripts/copy-icon.js",
+    "prepare-vendor": "node scripts/copy-vendor.js",
+    "postinstall": "npm run prepare-vendor",
+    "dist": "npm run prepare && electron-builder",
+    "dist:win": "npm run prepare && electron-builder --windows",
+    "dist:mac": "npm run prepare && electron-builder --mac",
+    "dist:linux": "npm run prepare && electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.certifypro.app",
+    "productName": "CertifyPro",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "icon": "build/icon.icns"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "icon": "build"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "jspdf": "^4.0.0",
+    "xlsx": "^0.18.5"
+  }
+}
